@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpportunityPilot — Internships &amp; scholarships for students in Pakistan</title>
+    <meta
+      name="description"
+      content="Internships, scholarships and hackathons across Pakistan, matched to your degree and university, with application preparation and response tracking."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#/discover">
+          <span class="brand-mark" aria-hidden="true">OP</span>
+          <span class="brand-text">Opportunity<strong>Pilot</strong></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#/discover" data-nav="discover"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" /></svg
+            >Discover</a
+          >
+          <a href="#/applications" data-nav="applications">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <rect x="3" y="7" width="18" height="13" rx="2" />
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg
+            >Applications <span id="appCount" class="badge"></span>
+          </a>
+          <a href="#/notifications" data-nav="notifications">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg
+            >Notifications <span id="notifCount" class="badge"></span>
+          </a>
+          <a href="#/profile" data-nav="profile"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" /></svg
+            >Profile &amp; documents</a
+          >
+        </nav>
+        <div class="sidebar-foot">
+          <p id="sidebarProfile" class="sidebar-profile"></p>
+          <p class="sidebar-note">Your data stays in this browser.</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- Discover -->
+        <section id="view-discover" class="view">
+          <header class="hero-panel">
+            <div class="hero-copy">
+              <p class="hero-eyebrow">For students across Pakistan</p>
+              <h1>Find your next opportunity</h1>
+              <p id="summary" class="hero-sub"></p>
+            </div>
+            <button id="toggleAdd" class="btn btn-light" type="button">+ Add a listing</button>
+          </header>
+
+          <div class="stats" id="stats"></div>
+
+          <div id="profileBanner" class="banner" hidden>
+            <p>Add your degree and university so matches and eligibility checks are accurate.</p>
+            <a class="btn btn-primary" href="#/profile">Complete profile</a>
+          </div>
+
+          <div id="addPanel" class="card-panel" hidden>
+            <h2>Add a listing</h2>
+            <div class="form-grid">
+              <label
+                >Title <input id="customTitle" type="text" placeholder="e.g. XYZ Internship 2027"
+              /></label>
+              <label>
+                Type
+                <select id="customType">
+                  <option>Internship</option>
+                  <option>Scholarship</option>
+                  <option>Hackathon</option>
+                  <option>Competition</option>
+                </select>
+              </label>
+              <label>Company / organization <input id="customOrg" type="text" /></label>
+              <label>
+                Mode
+                <select id="customMode">
+                  <option>Remote</option>
+                  <option>On-site</option>
+                  <option>Hybrid</option>
+                </select>
+              </label>
+              <label
+                >City <input id="customCity" type="text" placeholder="Lahore, Karachi, Islamabad…"
+              /></label>
+              <label>Deadline <input id="customDeadline" type="date" /></label>
+              <label class="span-2"
+                >Link <input id="customLink" type="url" placeholder="https://…"
+              /></label>
+            </div>
+            <div class="actions-row">
+              <button id="addCustom" class="btn btn-primary" type="button">Add listing</button>
+            </div>
+          </div>
+
+          <div class="type-tabs" role="tablist" aria-label="Listing type">
+            <button type="button" class="type-tab" data-type="All">All</button>
+            <button type="button" class="type-tab active" data-type="Internship">
+              Internships
+            </button>
+            <button type="button" class="type-tab" data-type="Scholarship">Scholarships</button>
+            <button type="button" class="type-tab" data-type="Hackathon">Hackathons</button>
+            <button type="button" class="type-tab" data-type="Competition">Competitions</button>
+          </div>
+          <div class="toolbar" role="search">
+            <input
+              id="query"
+              type="search"
+              placeholder="Search title, company or keyword"
+              aria-label="Search"
+            />
+
+            <select id="modeFilter" aria-label="Work mode">
+              <option>All modes</option>
+              <option>Remote</option>
+              <option>On-site</option>
+              <option>Hybrid</option>
+            </select>
+            <select id="cityFilter" aria-label="City">
+              <option>All cities</option>
+              <option>Remote</option>
+              <option>Lahore</option>
+              <option>Karachi</option>
+              <option>Islamabad</option>
+              <option>Rawalpindi</option>
+              <option>Faisalabad</option>
+              <option>Peshawar</option>
+            </select>
+            <select id="sort" aria-label="Sort">
+              <option value="match">Best match</option>
+              <option value="deadline">Earliest deadline</option>
+            </select>
+          </div>
+          <div class="filter-row">
+            <label class="check"
+              ><input id="onlyEligible" type="checkbox" /> Eligible or needs check</label
+            >
+            <label class="check"><input id="paidOnly" type="checkbox" /> Paid only</label>
+            <label class="check"><input id="showExpired" type="checkbox" /> Include closed</label>
+          </div>
+
+          <div id="cards" class="cards"></div>
+
+          <details class="sources">
+            <summary>Live sources for full coverage</summary>
+            <p class="hint">
+              Listings above are a verified seed set. For every live opening in Pakistan, check
+              these source hubs.
+            </p>
+            <div id="sourceHubs"></div>
+          </details>
+        </section>
+
+        <!-- Profile -->
+        <section id="view-profile" class="view" hidden>
+          <header class="page-head">
+            <div>
+              <h1>Profile &amp; documents</h1>
+              <p class="page-sub">Used for matching, eligibility checks and application drafts.</p>
+            </div>
+          </header>
+
+          <div class="card-panel">
+            <h2>Personal details</h2>
+            <div class="form-grid">
+              <label>Full name <input id="name" type="text" placeholder="e.g. Ali Ahmed" /></label>
+              <label>Email <input id="email" type="email" placeholder="you@example.com" /></label>
+              <label
+                >Phone / WhatsApp <input id="phone" type="tel" placeholder="03xx-xxxxxxx"
+              /></label>
+              <label>Your city <input id="city" type="text" value="Lahore" /></label>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h2>Education</h2>
+            <div class="form-grid">
+              <label
+                >Degree
+                <input
+                  id="degree"
+                  type="text"
+                  placeholder="e.g. BS Robotics &amp; Artificial Intelligence"
+              /></label>
+              <label
+                >University / institute
+                <input id="university" type="text" placeholder="e.g. The University of Lahore"
+              /></label>
+              <label>
+                Education level
+                <select id="level">
+                  <option>School</option>
+                  <option>Intermediate</option>
+                  <option>College</option>
+                  <option selected>Undergraduate</option>
+                  <option>Fresh Graduate</option>
+                  <option>Masters</option>
+                  <option>PhD</option>
+                </select>
+              </label>
+              <label>
+                Field
+                <select id="field">
+                  <option selected>Artificial Intelligence</option>
+                  <option>Robotics</option>
+                  <option>Computer Science</option>
+                  <option>Data Science</option>
+                  <option>Electrical Engineering</option>
+                  <option>Life Sciences</option>
+                  <option>Business</option>
+                  <option>Marketing</option>
+                  <option>Design</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label
+                >Semester <input id="semester" type="number" min="1" max="12" value="4"
+              /></label>
+              <label
+                >Expected graduation year
+                <input id="graduationYear" type="number" min="2026" max="2035" placeholder="2029"
+              /></label>
+              <label
+                >CGPA <input id="cgpa" type="number" min="0" max="4" step="0.01" value="3.60"
+              /></label>
+              <label>
+                Required test score (e.g. USAT/HAT)?
+                <select id="testScore">
+                  <option value="unknown" selected>Not sure</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h2>Preferences &amp; links</h2>
+            <div class="form-grid">
+              <label>
+                Work mode preference
+                <select id="workMode">
+                  <option selected>Any</option>
+                  <option>Remote</option>
+                  <option>On-site</option>
+                  <option>Hybrid</option>
+                </select>
+              </label>
+              <label
+                >Availability
+                <input id="availability" type="text" placeholder="e.g. immediately, 20 hours/week"
+              /></label>
+              <label class="span-2"
+                >Skills (comma-separated)
+                <input id="skills" type="text" value="Python, Machine Learning, Arduino, ESP32"
+              /></label>
+              <label class="span-2"
+                >Interests (comma-separated)
+                <input id="interests" type="text" value="AI, Internship, Hackathon, Scholarship"
+              /></label>
+              <label
+                >GitHub <input id="github" type="url" placeholder="https://github.com/username"
+              /></label>
+              <label
+                >LinkedIn
+                <input id="linkedin" type="url" placeholder="https://linkedin.com/in/username"
+              /></label>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary" href="#/discover">See my matches</a>
+              <span id="profileSaved" class="saved-note" role="status"></span>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h2>Document vault</h2>
+            <p class="hint">
+              Upload each document once. Every listing then shows which of its required documents
+              you already have. Files never leave your device; only file names are recorded.
+            </p>
+            <div id="vault"></div>
+          </div>
+        </section>
+
+        <!-- Applications -->
+        <section id="view-applications" class="view" hidden>
+          <header class="page-head">
+            <div>
+              <h1>Applications</h1>
+              <p class="page-sub">
+                Everything you have submitted, in one place. Paste an employer reply and it will be
+                classified for you.
+              </p>
+            </div>
+          </header>
+          <div id="applicationList"></div>
+        </section>
+
+        <!-- Notifications -->
+        <section id="view-notifications" class="view" hidden>
+          <header class="page-head">
+            <div>
+              <h1>Notifications</h1>
+              <p class="page-sub">Employer replies, follow-up reminders and status changes.</p>
+            </div>
+            <button id="enableNotifications" class="btn btn-secondary" type="button">
+              Enable browser notifications
+            </button>
+          </header>
+          <div id="notificationList"></div>
+        </section>
+
+        <!-- Application flow -->
+        <section id="view-apply" class="view" hidden>
+          <a class="back-link" href="#/discover">← Back to Discover</a>
+          <div id="applyBody"></div>
+        </section>
+
+        <footer class="footer">
+          Deadlines change — always confirm on the official listing before applying. A genuine
+          internship never charges an application fee. Seed data last verified 20 Dec 2026.
+        </footer>
+      </main>
+    </div>
+
+    <div id="drawerOverlay" class="drawer-overlay" hidden>
+      <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <button id="drawerClose" class="drawer-close" type="button" aria-label="Close">×</button>
+        <div id="drawerBody"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
